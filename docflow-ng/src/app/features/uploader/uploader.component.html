@@ -19,7 +19,7 @@
     </div>
     <div class="form-row">
       <label>Attachments</label>
-      <input type="file" (change)="onFileSelected()" multiple>
+      <input type="file" (change)="onFileSelected($event)" multiple>
     </div>
     <div class="form-row">
       <button type="submit" [disabled]="uploading">Upload</button>

@@ -11,6 +11,7 @@ import org.zkoss.bind.annotation.DependsOn;
 import org.zkoss.bind.annotation.Init;
 import org.zkoss.bind.annotation.NotifyChange;
 import org.zkoss.zk.ui.Executions;
+import org.zkoss.zk.ui.event.Event;
 import org.zkoss.zk.ui.event.EventQueues;
 import org.zkoss.zk.ui.util.Clients;
 import org.zkoss.util.media.Media;
@@ -103,7 +104,7 @@ public class DocumentFormVM {
         List<Media> files = attachments.stream().map(UploadItem::getMedia).toList();
         DocumentDetailDto created = client.createDocument(request, files);
         Clients.showNotification("Đã tạo văn bản " + created.getReferenceNumber(), "info", null, null, 3000);
-        EventQueues.lookup("docflow-documents", EventQueues.DESKTOP, true).publish(created);
+        EventQueues.lookup("docflow-documents", EventQueues.DESKTOP, true).publish(new Event("docflow-document-created", null, created));
         reset();
     }
 

@@ -1,0 +1,107 @@
+@host = http://localhost:8080
+@employeeAuth = Basic ZW1wbG95ZWU6cGFzc3dvcmQ=
+@leaderAuth = Basic bGVhZGVyOnBhc3N3b3Jk
+
+### 1. Current user (employee)
+GET {{host}}/api/auth/me
+Authorization: {{employeeAuth}}
+Accept: application/json
+
+### 2. List users
+GET {{host}}/api/users
+Authorization: {{leaderAuth}}
+Accept: application/json
+
+### 3. Dashboard summary
+GET {{host}}/api/dashboard/summary
+Authorization: {{leaderAuth}}
+Accept: application/json
+
+### 4. Notifications (employee)
+GET {{host}}/api/notifications
+Authorization: {{employeeAuth}}
+Accept: application/json
+
+### 5. Search documents (employee)
+GET {{host}}/api/documents?page=0&size=10
+Authorization: {{employeeAuth}}
+Accept: application/json
+
+### 6. Create outgoing document (employee)
+# Change @file below to an existing file path or remove the attachment part.
+POST {{host}}/api/documents
+Authorization: {{employeeAuth}}
+Content-Type: multipart/form-data
+
+--boundary
+Content-Disposition: form-data; name="document"
+Content-Type: application/json
+
+{
+  "title": "Công văn thử nghiệm",
+  "referenceNumber": "OUT-{{timestamp}}",
+  "type": "OUTGOING",
+  "content": "Nội dung test tạo văn bản đi",
+  "recipient": "UBND Thành phố",
+  "keywords": "test"
+}
+--boundary
+Content-Disposition: form-data; name="attachments"; filename="sample.txt"
+Content-Type: text/plain
+
+Sample attachment generated for smoke test.
+--boundary--
+
+### 7. Get detail of document by id
+# Replace {{docId}} with the id returned from creation response.
+GET {{host}}/api/documents/{{docId}}
+Authorization: {{employeeAuth}}
+Accept: application/json
+
+### 8. Forward document (leader)
+# Replace {{docId}} with actual id and targetUserId with existing user id.
+POST {{host}}/api/documents/{{docId}}/forward
+Authorization: {{leaderAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "remark": "Chuyển tiếp xử lý",
+  "targetUserId": 1
+}
+
+### 9. Approve document (leader)
+POST {{host}}/api/documents/{{docId}}/approve
+Authorization: {{leaderAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "remark": "Đồng ý duyệt"
+}
+
+### 10. Reject document (leader)
+POST {{host}}/api/documents/{{docId}}/reject
+Authorization: {{leaderAuth}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "remark": "Không đạt yêu cầu"
+}
+
+### 11. List attachments of document (employee)
+GET {{host}}/api/documents/{{docId}}
+Authorization: {{employeeAuth}}
+Accept: application/json
+
+### 12. Download attachment by id
+# Replace {{attachmentId}} with id from document detail response.
+GET {{host}}/api/attachments/{{attachmentId}}
+Authorization: {{employeeAuth}}
+
+### 13. Mark notification as read
+# Replace {{notificationId}} with id from notifications list.
+POST {{host}}/api/notifications/{{notificationId}}/read
+Authorization: {{employeeAuth}}
+

@@ -1,0 +1,32 @@
+# Maven/Java
+target/
+*.log
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+
+# ZK module
+docflow-zk/target/
+docflow-zk/build_zk.log
+docflow-zk/webapp-runner.jar
+
+# Backend module
+docflow-be/target/
+
+# Angular module
+docflow-ng/node_modules/
+docflow-ng/dist/
+docflow-ng/.angular/
+
+# Runtime uploads
+uploads/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Docker (nếu sinh thư mục dữ liệu)
+docker/db-data/

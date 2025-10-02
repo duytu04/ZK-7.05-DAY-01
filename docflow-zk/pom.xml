@@ -1,4 +1,4 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
+﻿<project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -15,7 +15,7 @@
     <description>ZK MVVM user interface for the Dynamic Document Workflow</description>
 
     <properties>
-        <zk.version>7.0.5</zk.version>
+        <zk.version>9.6.0</zk.version>
     </properties>
 
     <dependencies>
@@ -66,9 +66,13 @@
 
     <repositories>
         <repository>
+            <id>central</id>
+            <url>https://repo1.maven.org/maven2</url>
+        </repository>
+        <repository>
             <id>zk-repo</id>
             <name>ZK Repository</name>
-            <url>https://mavensync.zkoss.org/maven2</url>
+            <url>https://maven.zkoss.org/repo/zoss</url>
         </repository>
     </repositories>
 

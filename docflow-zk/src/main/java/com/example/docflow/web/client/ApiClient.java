@@ -48,7 +48,7 @@ public class ApiClient {
     }
 
     private String resolveBaseUrl() {
-        String configured = Executions.getCurrent().getDesktop().getWebApp().getConfiguration().getPreference("docflow.api.base");
+        String configured = Executions.getCurrent().getDesktop().getWebApp().getConfiguration().getPreference("docflow.api.base", null);
         if (configured != null && !configured.isBlank()) {
             return configured;
         }

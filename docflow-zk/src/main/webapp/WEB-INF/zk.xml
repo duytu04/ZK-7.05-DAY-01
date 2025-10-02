@@ -1,6 +1,6 @@
 <zk xmlns="http://www.zkoss.org/2005/zk/config">
     <desktop-config>
-        <theme-provider-class>org.zkoss.zkplus.theme.Themes</theme-provider-class>
+        <theme-provider-class>org.zkoss.zkplus.theme.provider.DefaultThemeProvider</theme-provider-class>
     </desktop-config>
     <system-config>
         <disable-richlet>true</disable-richlet>
