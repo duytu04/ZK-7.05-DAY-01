@@ -1,0 +1,13 @@
+<?page title="Từ chối" contentType="text/html;charset=UTF-8"?>
+<window width="420px" closable="true" title="Từ chối văn bản" mode="modal"
+        apply="org.zkoss.bind.BindComposer"
+        viewModel="@id('vm') @init('com.example.docflow.web.vm.dialogs.RejectVM', documentId=execution.getArg().get('documentId'), listener=execution.getArg().get('listener'))">
+    <vlayout spacing="12px">
+        <label value="Lý do"/>
+        <textbox value="@bind(vm.remark)" hflex="1" rows="4" multiline="true" constraint="no empty"/>
+        <hlayout hflex="1" pack="end" spacing="8px">
+            <button label="Hủy" onClick="@command('cancel')"/>
+            <button label="Từ chối" onClick="@command('submit')" style="background:#e74c3c;color:#fff;"/>
+        </hlayout>
+    </vlayout>
+</window>

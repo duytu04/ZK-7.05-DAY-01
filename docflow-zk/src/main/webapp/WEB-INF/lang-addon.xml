@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language-addon>
+    <addon-name>docflow-addon</addon-name>
+    <language-name>xul/html</language-name>
+    <component>
+        <component-name>workflowTimeline</component-name>
+        <component-class>com.example.docflow.web.component.timeline.WorkflowTimeline</component-class>
+    </component>
+</language-addon>

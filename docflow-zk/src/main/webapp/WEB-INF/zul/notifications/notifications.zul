@@ -1,0 +1,31 @@
+<?page title="Thông báo" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window border="none" width="100%" apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.NotificationsVM')">
+        <vlayout spacing="12px" hflex="1" vflex="1">
+            <hlayout hflex="1" pack="end">
+                <button label="Làm mới" onClick="@command('refresh')"/>
+            </hlayout>
+            <listbox model="@load(vm.notifications)" width="100%" mold="paging" pageSize="10">
+                <listhead>
+                    <listheader label="Thời gian" width="200px"/>
+                    <listheader label="Nội dung"/>
+                    <listheader label="Trạng thái" width="120px"/>
+                    <listheader label="" width="120px"/>
+                </listhead>
+                <template name="model">
+                    <listitem>
+                        <listcell label="@load(vm.format(each))"/>
+                        <listcell label="@load(each.message)"/>
+                        <listcell>
+                            <label value="@load(each.readFlag ? 'Đã đọc' : 'Chưa đọc')" style="font-weight:bold;"/>
+                        </listcell>
+                        <listcell>
+                            <button label="Đánh dấu đọc" disabled="@load(each.readFlag)" onClick="@command('markRead', notification=each)"/>
+                        </listcell>
+                    </listitem>
+                </template>
+            </listbox>
+        </vlayout>
+    </window>
+</zk>

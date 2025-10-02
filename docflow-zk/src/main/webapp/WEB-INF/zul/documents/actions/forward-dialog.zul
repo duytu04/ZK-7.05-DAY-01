@@ -1,0 +1,19 @@
+<?page title="Chuyển tiếp" contentType="text/html;charset=UTF-8"?>
+<window width="440px" closable="true" title="Chuyển tiếp văn bản" mode="modal"
+        apply="org.zkoss.bind.BindComposer"
+        viewModel="@id('vm') @init('com.example.docflow.web.vm.dialogs.ForwardVM', documentId=execution.getArg().get('documentId'), listener=execution.getArg().get('listener'))">
+    <vlayout spacing="12px">
+        <label value="Chọn người nhận"/>
+        <combobox model="@load(vm.users)" selectedItem="@bind(vm.selectedUser)" autodrop="true" placeholder="Người dùng">
+            <template name="model">
+                <comboitem label="@load(each.fullName)" value="@load(each)"/>
+            </template>
+        </combobox>
+        <label value="Ghi chú"/>
+        <textbox value="@bind(vm.remark)" hflex="1" rows="3" multiline="true"/>
+        <hlayout hflex="1" pack="end" spacing="8px">
+            <button label="Hủy" onClick="@command('cancel')"/>
+            <button label="Chuyển" onClick="@command('submit')" style="background:#3498db;color:#fff;"/>
+        </hlayout>
+    </vlayout>
+</window>

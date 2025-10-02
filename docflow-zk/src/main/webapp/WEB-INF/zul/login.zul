@@ -1,0 +1,31 @@
+<?page title="Đăng nhập Docflow" contentType="text/html;charset=UTF-8"?>
+<zk xmlns:n="native">
+    <window width="100%" height="100%" border="none"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.LoginVM')">
+        <vlayout hflex="1" vflex="1" align="center" pack="center">
+            <panel width="400px" title="Dynamic Document Workflow" border="normal">
+                <panelchildren>
+                    <grid hflex="1">
+                        <rows>
+                            <row>
+                                <label value="Tên đăng nhập" width="120px"/>
+                                <textbox hflex="1" value="@bind(vm.username)" constraint="no empty"/>
+                            </row>
+                            <row>
+                                <label value="Mật khẩu"/>
+                                <textbox hflex="1" type="password" value="@bind(vm.password)" constraint="no empty"
+                                         onOK="@command('login')"/>
+                            </row>
+                        </rows>
+                    </grid>
+                    <separator bar="true"/>
+                    <hlayout hflex="1" pack="end">
+                        <label value="@bind(vm.message)" style="color:red" hflex="1"/>
+                        <button label="Đăng nhập" width="120px" onClick="@command('login')" />
+                    </hlayout>
+                </panelchildren>
+            </panel>
+        </vlayout>
+    </window>
+</zk>

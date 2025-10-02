@@ -1,0 +1,74 @@
+<?page title="Chi tiết văn bản" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window border="normal" width="800px" closable="true" mode="modal"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.documents.DocumentDetailVM', documentId=execution.getArg().get('documentId'))">
+        <caption label="@load(vm.document.title)"/>
+        <vlayout spacing="12px" hflex="1">
+            <hlayout hflex="1" spacing="12px">
+                <label value="Số hiệu:"/>
+                <label value="@load(vm.document.referenceNumber)"/>
+                <label value="Loại:"/>
+                <label value="@load(vm.document.type)"/>
+                <label value="Trạng thái:"/>
+                <label value="@load(vm.document.status)" sclass="@load('badge-status ' + vm.document.status)"/>
+            </hlayout>
+            <grid hflex="1">
+                <rows>
+                    <row>
+                        <label value="Người tạo" width="140px"/>
+                        <label value="@load(vm.document.createdBy)"/>
+                        <label value="Người xử lý" width="140px"/>
+                        <label value="@load(vm.document.assignee)"/>
+                    </row>
+                    <row>
+                        <label value="Ngày ban hành"/>
+                        <label value="@load(vm.document.issuedDate)"/>
+                        <label value="Ngày nhận"/>
+                        <label value="@load(vm.document.receivedDate)"/>
+                    </row>
+                    <row>
+                        <label value="Nơi gửi"/>
+                        <label value="@load(vm.document.sender)"/>
+                        <label value="Nơi nhận"/>
+                        <label value="@load(vm.document.recipient)"/>
+                    </row>
+                    <row>
+                        <label value="Từ khóa"/>
+                        <label value="@load(vm.document.keywords)" colspan="3"/>
+                    </row>
+                </rows>
+            </grid>
+            <groupbox mold="3d" closable="false">
+                <caption label="Nội dung"/>
+                <label value="@load(vm.document.content)" multiline="true" width="100%"/>
+            </groupbox>
+            <groupbox mold="3d" closable="false">
+                <caption label="Tài liệu đính kèm"/>
+                <listbox model="@load(vm.document.attachments)" width="100%">
+                    <listhead>
+                        <listheader label="Tên file"/>
+                        <listheader label="Dung lượng" width="120px"/>
+                    </listhead>
+                    <template name="model">
+                        <listitem>
+                            <listcell>
+                                <a href="@load(vm.buildAttachmentUrl(each.id))" target="_blank" label="@load(each.fileName)"/>
+                            </listcell>
+                            <listcell label="@load(vm.formatSize(each.fileSize))"/>
+                        </listitem>
+                    </template>
+                </listbox>
+            </groupbox>
+            <groupbox mold="3d" closable="false">
+                <caption label="Lịch sử xử lý"/>
+                <workflowTimeline model="@load(vm.timeline)"/>
+            </groupbox>
+            <hlayout pack="end" spacing="8px">
+                <button label="Phê duyệt" onClick="@command('approve')" disabled="@load(!vm.canApprove)"/>
+                <button label="Chuyển tiếp" onClick="@command('forward')" disabled="@load(!vm.canForward)"/>
+                <button label="Từ chối" onClick="@command('reject')" disabled="@load(!vm.canReject)"/>
+            </hlayout>
+        </vlayout>
+    </window>
+</zk>

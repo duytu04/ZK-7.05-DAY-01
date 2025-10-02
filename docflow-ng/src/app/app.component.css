@@ -1,0 +1,9 @@
+.lead {
+  color: #5d6d7e;
+  margin-bottom: 24px;
+}
+
+app-stats, app-uploader {
+  display: block;
+  margin-top: 24px;
+}

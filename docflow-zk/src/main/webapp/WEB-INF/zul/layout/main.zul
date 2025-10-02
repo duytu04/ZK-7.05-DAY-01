@@ -1,0 +1,30 @@
+<?page title="Docflow" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window width="100%" height="100%" border="none"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.MainLayoutVM')">
+        <borderlayout width="100%" height="100%">
+            <north height="60px" sclass="header">
+                <hlayout width="100%" hflex="1" vflex="1" style="align-items:center;">
+                    <label value="Dynamic Document Workflow" style="font-size:18px;font-weight:bold;" hflex="1"/>
+                    <label value="@bind(vm.currentUser.fullName)" style="margin-right:16px;"/>
+                    <button label="Đăng xuất" onClick="@command('logout')"/>
+                </hlayout>
+            </north>
+            <west width="220px" collapsible="true" splittable="true">
+                <vlayout hflex="1" spacing="8px" style="margin:16px;">
+                    <button label="Dashboard" onClick="@command('navigate', view='dashboard')" mold="trendy" width="100%"/>
+                    <button label="Danh sách văn bản" onClick="@command('navigate', view='documents')" mold="trendy" width="100%"/>
+                    <button label="Thông báo" onClick="@command('navigate', view='notifications')" mold="trendy" width="100%"/>
+                    <button label="Tạo văn bản mới" style="margin-top:12px;" mold="trendy"
+                            onClick="@command('navigate', view='document-form')" width="100%"/>
+                </vlayout>
+            </west>
+            <center>
+                <div sclass="content-wrapper" vflex="1" hflex="1">
+                    <include src="@bind(vm.contentUri)" mode="instant"/>
+                </div>
+            </center>
+        </borderlayout>
+    </window>
+</zk>

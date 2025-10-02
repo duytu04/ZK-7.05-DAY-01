@@ -1,0 +1,4 @@
+<?page title="Timeline Component" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <workflowTimeline />
+</zk>

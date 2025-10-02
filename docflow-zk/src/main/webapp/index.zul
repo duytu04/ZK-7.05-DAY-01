@@ -1,0 +1,5 @@
+<?page title="Docflow" contentType="text/html;charset=UTF-8"?>
+<zk xmlns:n="native">
+    <style src="/assets/css/app.css"/>
+    <include src="/WEB-INF/zul/login.zul"/>
+</zk>

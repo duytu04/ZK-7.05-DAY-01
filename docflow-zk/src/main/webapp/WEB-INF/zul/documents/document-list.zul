@@ -1,0 +1,74 @@
+<?page title="Danh sách văn bản" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window border="none" width="100%" apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.documents.DocumentListVM')">
+        <vlayout spacing="12px" hflex="1" vflex="1">
+            <groupbox mold="3d" closable="false">
+                <caption label="Bộ lọc"/>
+                <grid hflex="1">
+                    <rows>
+                        <row>
+                            <label value="Loại văn bản" width="120px"/>
+                            <combobox model="@load(vm.types)" value="@bind(vm.selectedType)" autodrop="true" placeholder="Tất cả">
+                                <template name="model">
+                                    <comboitem label="@load(each)" />
+                                </template>
+                            </combobox>
+                            <label value="Trạng thái" width="120px"/>
+                            <combobox model="@load(vm.statuses)" value="@bind(vm.selectedStatus)" autodrop="true" placeholder="Tất cả">
+                                <template name="model">
+                                    <comboitem label="@load(each)" />
+                                </template>
+                            </combobox>
+                        </row>
+                        <row>
+                            <label value="Từ khóa"/>
+                            <textbox hflex="1" value="@bind(vm.keyword)" placeholder="Tìm theo tiêu đề, nội dung"/>
+                            <label value="Người xử lý"/>
+                            <combobox model="@load(vm.assignees)" selectedItem="@bind(vm.selectedAssignee)" autodrop="true" placeholder="Tất cả" hflex="1">
+                                <template name="model">
+                                    <comboitem label="@load(each.fullName)" value="@load(each)"/>
+                                </template>
+                            </combobox>
+                        </row>
+                    </rows>
+                </grid>
+                <hlayout hflex="1" pack="end" spacing="8px">
+                    <button label="Xóa" onClick="@command('clearFilters')"/>
+                    <button label="Lọc" onClick="@command('search')" style="background:#1f5faa;color:#fff;"/>
+                </hlayout>
+            </groupbox>
+
+            <listbox model="@load(vm.documents)" selectedItem="@bind(vm.selectedDocument)" mold="paging" pageSize="@load(vm.pageSize)" height="400px">
+                <listhead sizable="true">
+                    <listheader label="Số hiệu" width="120px"/>
+                    <listheader label="Tiêu đề" width="40%"/>
+                    <listheader label="Loại" width="100px"/>
+                    <listheader label="Ngày" width="120px"/>
+                    <listheader label="Người tạo" width="160px"/>
+                    <listheader label="Trạng thái" width="140px"/>
+                </listhead>
+                <template name="model">
+                    <listitem>
+                        <listcell label="@load(each.referenceNumber)"/>
+                        <listcell label="@load(each.title)"/>
+                        <listcell label="@load(each.type)"/>
+                        <listcell>
+                            <label value="@load(each.issuedDate != null ? each.issuedDate : each.receivedDate)"/>
+                        </listcell>
+                        <listcell label="@load(each.createdBy)"/>
+                        <listcell>
+                            <label value="@load(each.status)" sclass="@load('badge-status ' + each.status)"/>
+                        </listcell>
+                    </listitem>
+                </template>
+            </listbox>
+            <paging totalSize="@load(vm.totalSize)" pageSize="@load(vm.pageSize)" activePage="@load(vm.activePage)" onPaging="@command('goToPage', page=event.activePage)" detailed="true"/>
+
+            <hlayout pack="end" spacing="8px">
+                <button label="Xem chi tiết" disabled="@load(vm.selectedDocument == null)" onClick="@command('openDetail')"/>
+                <button label="Xử lý" disabled="@load(vm.selectedDocument == null)" onClick="@command('openActions')"/>
+            </hlayout>
+        </vlayout>
+    </window>
+</zk>

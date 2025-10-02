@@ -1,0 +1,13 @@
+<?page title="Phê duyệt" contentType="text/html;charset=UTF-8"?>
+<window width="420px" closable="true" title="Phê duyệt văn bản" mode="modal"
+        apply="org.zkoss.bind.BindComposer"
+        viewModel="@id('vm') @init('com.example.docflow.web.vm.dialogs.ApproveVM', documentId=execution.getArg().get('documentId'), listener=execution.getArg().get('listener'))">
+    <vlayout spacing="12px">
+        <label value="Ghi chú"/>
+        <textbox value="@bind(vm.remark)" hflex="1" rows="4" multiline="true"/>
+        <hlayout hflex="1" pack="end" spacing="8px">
+            <button label="Hủy" onClick="@command('cancel')"/>
+            <button label="Phê duyệt" onClick="@command('submit')" style="background:#27ae60;color:#fff;"/>
+        </hlayout>
+    </vlayout>
+</window>

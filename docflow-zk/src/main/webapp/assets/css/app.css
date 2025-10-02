@@ -1,0 +1,68 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+}
+
+.header {
+    background-color: #1f5faa;
+    color: #fff;
+    padding: 16px;
+}
+
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #dfe4ea;
+}
+
+.content-wrapper {
+    padding: 16px;
+}
+
+.badge-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.badge-status.PENDING {
+    background-color: #f1c40f;
+    color: #2c3e50;
+}
+
+.badge-status.IN_PROGRESS {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.badge-status.APPROVED {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+.badge-status.REJECTED {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.badge-status.COMPLETED {
+    background-color: #8e44ad;
+    color: #fff;
+}
+
+.timeline-container {
+    border-left: 3px solid #1f5faa;
+    margin-left: 16px;
+    padding-left: 16px;
+}
+
+.timeline-entry {
+    margin-bottom: 12px;
+}
+
+.timeline-entry .timestamp {
+    font-size: 12px;
+    color: #7f8c8d;
+}

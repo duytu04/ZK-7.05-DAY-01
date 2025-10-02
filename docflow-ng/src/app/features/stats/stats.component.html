@@ -1,0 +1,26 @@
+<section>
+  <header class="section-header">
+    <h2>Workflow Snapshot</h2>
+    <button type="button" (click)="refresh()" [disabled]="loading">Refresh</button>
+  </header>
+  <div class="grid">
+    <div class="card" *ngFor="let entry of statusEntries()">
+      <h3>{{ entry[0] }}</h3>
+      <p>{{ entry[1] | number }}</p>
+    </div>
+  </div>
+  <div class="grid alt">
+    <div class="card" *ngFor="let entry of typeEntries()">
+      <h3>{{ entry[0] }}</h3>
+      <p>{{ entry[1] | number }}</p>
+    </div>
+  </div>
+  <div class="recent" *ngIf="recentDocuments().length">
+    <h3>Latest Documents</h3>
+    <ul>
+      <li *ngFor="let doc of recentDocuments()">
+        <strong>{{ doc.referenceNumber }}</strong> · {{ doc.title }}
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+<?page title="Tạo văn bản" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window border="none" width="100%"
+            apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.documents.DocumentFormVM')">
+        <vlayout spacing="12px" hflex="1" vflex="1">
+            <groupbox mold="3d" closable="false">
+                <caption label="Thông tin văn bản"/>
+                <grid hflex="1">
+                    <rows>
+                        <row>
+                            <label value="Tiêu đề" width="140px"/>
+                            <textbox hflex="1" value="@bind(vm.form.title)" constraint="no empty"/>
+                            <label value="Số hiệu" width="140px"/>
+                            <textbox hflex="1" value="@bind(vm.form.referenceNumber)" constraint="no empty"/>
+                        </row>
+                        <row>
+                            <label value="Loại văn bản"/>
+                            <combobox model="@load(vm.types)" selectedItem="@bind(vm.form.type)" autodrop="true" constraint="no empty"/>
+                            <label value="Từ khóa"/>
+                            <textbox hflex="1" value="@bind(vm.form.keywords)"/>
+                        </row>
+                        <row>
+                            <label value="Ngày ban hành"/>
+                            <datebox value="@bind(vm.form.issuedDate)" format="dd/MM/yyyy"/>
+                            <label value="Ngày nhận"/>
+                            <datebox value="@bind(vm.form.receivedDate)" format="dd/MM/yyyy"/>
+                        </row>
+                        <row visible="@load(vm.showSender)">
+                            <label value="Nơi gửi"/>
+                            <textbox hflex="1" value="@bind(vm.form.sender)"/>
+                            <label value=" "/>
+                            <label value=""/>
+                        </row>
+                        <row visible="@load(vm.showRecipient)">
+                            <label value="Nơi nhận"/>
+                            <textbox hflex="1" value="@bind(vm.form.recipient)"/>
+                            <label value=" "/>
+                            <label value=""/>
+                        </row>
+                        <row>
+                            <label value="Người xử lý"/>
+                            <combobox model="@load(vm.assignees)" selectedItem="@bind(vm.selectedAssignee)" autodrop="true" placeholder="Chọn người phụ trách" hflex="1">
+                                <template name="model">
+                                    <comboitem label="@load(each.fullName)" value="@load(each)"/>
+                                </template>
+                            </combobox>
+                            <label value=" "/>
+                            <label value=""/>
+                        </row>
+                    </rows>
+                </grid>
+            </groupbox>
+            <groupbox mold="3d" closable="false">
+                <caption label="Nội dung"/>
+                <textbox value="@bind(vm.form.content)" hflex="1" vflex="1" rows="6" multiline="true" placeholder="Mô tả chi tiết"/>
+            </groupbox>
+            <groupbox mold="3d" closable="false">
+                <caption label="Tài liệu đính kèm"/>
+                <hlayout spacing="8px">
+                    <button label="Tải lên" upload="true,maxsize=20971520" onUpload="@command('upload', media=event.media)"/>
+                    <button label="Xóa tất cả" onClick="@command('clearUploads')" disabled="@load(vm.attachments.empty)"/>
+                </hlayout>
+                <listbox model="@load(vm.attachments)" width="100%">
+                    <listhead>
+                        <listheader label="Tên file"/>
+                        <listheader label="Kích thước" width="120px"/>
+                    </listhead>
+                    <template name="model">
+                        <listitem>
+                            <listcell label="@load(each.fileName)"/>
+                            <listcell label="@load(vm.formatSize(each.size))"/>
+                        </listitem>
+                    </template>
+                </listbox>
+            </groupbox>
+            <hlayout pack="end" spacing="8px">
+                <button label="Làm mới" onClick="@command('reset')"/>
+                <button label="Lưu" onClick="@command('submit')" style="background:#1f5faa;color:#fff;"/>
+            </hlayout>
+        </vlayout>
+    </window>
+</zk>

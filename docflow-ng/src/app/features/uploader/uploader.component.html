@@ -1,0 +1,29 @@
+<section>
+  <h2>Quick Upload</h2>
+  <p class="hint">Prototype uploader for power users who prefer the Angular console.</p>
+  <form (ngSubmit)="submit()">
+    <div class="form-row">
+      <label>Title</label>
+      <input type="text" [(ngModel)]="title" name="title" required>
+    </div>
+    <div class="form-row">
+      <label>Reference Number</label>
+      <input type="text" [(ngModel)]="referenceNumber" name="referenceNumber" required>
+    </div>
+    <div class="form-row">
+      <label>Type</label>
+      <select [(ngModel)]="type" name="type">
+        <option value="OUTGOING">Outgoing</option>
+        <option value="INCOMING">Incoming</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Attachments</label>
+      <input type="file" (change)="onFileSelected()" multiple>
+    </div>
+    <div class="form-row">
+      <button type="submit" [disabled]="uploading">Upload</button>
+    </div>
+  </form>
+  <p class="message" *ngIf="message">{{ message }}</p>
+</section>

@@ -1,0 +1,43 @@
+<?page title="Dashboard" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <window border="none" width="100%" apply="org.zkoss.bind.BindComposer"
+            viewModel="@id('vm') @init('com.example.docflow.web.vm.DashboardVM')">
+        <vlayout spacing="16px" hflex="1" vflex="1">
+            <hlayout hflex="1" pack="end">
+                <button label="Làm mới" onClick="@command('refresh')"/>
+            </hlayout>
+            <hlayout hflex="1" spacing="24px">
+                <groupbox width="50%" mold="3d" closable="false">
+                    <caption label="Thống kê theo trạng thái"/>
+                    <grid hflex="1">
+                        <columns>
+                            <column label="Trạng thái" width="70%"/>
+                            <column label="Số lượng" width="30%" align="center"/>
+                        </columns>
+                        <rows>
+                            <row forEach="@load(vm.statusEntries)">
+                                <label value="@load(each.key)"/>
+                                <label value="@load(each.value)" style="font-weight:bold;text-align:center;"/>
+                            </row>
+                        </rows>
+                    </grid>
+                </groupbox>
+                <groupbox width="50%" mold="3d" closable="false">
+                    <caption label="Thống kê theo loại"/>
+                    <grid hflex="1">
+                        <columns>
+                            <column label="Loại" width="70%"/>
+                            <column label="Số lượng" width="30%" align="center"/>
+                        </columns>
+                        <rows>
+                            <row forEach="@load(vm.typeEntries)">
+                                <label value="@load(each.key)"/>
+                                <label value="@load(each.value)" style="font-weight:bold;text-align:center;"/>
+                            </row>
+                        </rows>
+                    </grid>
+                </groupbox>
+            </hlayout>
+        </vlayout>
+    </window>
+</zk>

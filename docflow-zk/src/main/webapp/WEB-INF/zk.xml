@@ -1,0 +1,14 @@
+<zk xmlns="http://www.zkoss.org/2005/zk/config">
+    <desktop-config>
+        <theme-provider-class>org.zkoss.zkplus.theme.Themes</theme-provider-class>
+    </desktop-config>
+    <system-config>
+        <disable-richlet>true</disable-richlet>
+    </system-config>
+    <language-config>
+        <language>zk</language>
+        <device-type>ajax</device-type>
+        <client-package>org.zkoss.zkmax.au</client-package>
+        <addon-uri>/WEB-INF/lang-addon.xml</addon-uri>
+    </language-config>
+</zk>
